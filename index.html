@@ -21,8 +21,8 @@
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .field { margin-bottom: 1.25rem; }
     label { display: block; font-size: 0.85rem; font-weight: 500; color: #334155; margin-bottom: 0.4rem; }
-    input[type="text"], input[type="url"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d0d9e8; border-radius: 14px; font-size: 0.95rem; background: #fafcff; outline: none; transition: all 0.2s; }
-    input:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    input[type="text"], input[type="url"], select { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d0d9e8; border-radius: 14px; font-size: 0.95rem; background: #fafcff; outline: none; transition: all 0.2s; }
+    input:focus, select:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
     .upload-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem 1rem; border: 2px dashed #cbd5e1; border-radius: 14px; background: #fafcff; cursor: pointer; transition: all 0.2s; text-align: center; }
     .upload-box:hover { border-color: #2563eb; background: #f0fdf4; }
     .upload-box input[type="file"] { display: none; }
@@ -80,6 +80,20 @@
       </div>
       <div class="field"><label>2. 分享者名字 (Share)</label><input type="text" id="m2-share" placeholder="例如：匿名用户" autocomplete="off"></div>
       <div class="field"><label>3. 分享者头像链接 (TX)</label><input type="url" id="m2-tx" placeholder="https://.../avatar.png" autocomplete="off"></div>
+      
+      <!-- 新增的加速节点选项 -->
+      <div class="field">
+        <label>4. 选择下载加速节点 (推荐使用 gh-proxy)</label>
+        <select id="m2-proxy">
+          <option value="">GitHub 原生直链（国内可能无法访问）</option>
+          <option value="https://gh-proxy.org/" selected>gh-proxy.org (推荐)</option>
+          <option value="https://v4.gh-proxy.org/">v4.gh-proxy.org</option>
+          <option value="https://v6.gh-proxy.org/">v6.gh-proxy.org</option>
+          <option value="https://cdn.gh-proxy.org/">cdn.gh-proxy.org</option>
+          <option value="https://axisnow.gh-proxy.org/">axisnow.gh-proxy.org</option>
+        </select>
+      </div>
+
       <button class="btn" id="m2-btn">存入网盘并生成链接</button>
     </div>
 
@@ -186,6 +200,8 @@
       const file = $('m2-file').files[0];
       const share = $('m2-share').value.trim();
       const tx = $('m2-tx').value.trim();
+      const proxy = $('m2-proxy').value; // 获取选择的代理节点
+      
       if (!file) return showToast('请选择要分享的文件', true);
 
       const btn = $('m2-btn');
@@ -196,10 +212,13 @@
         btn.textContent = '正在保存文件到网盘...';
         await uploadToServer(file);
         
-        // 【核心修复点】改成正确的 Raw 直链
-        const downloadUrl = `https://raw.githubusercontent.com/yuansutech/file/main/${file.name}`;
+        // 生成基础的 Raw 直链
+        const rawUrl = `https://raw.githubusercontent.com/yuansutech/file/main/${file.name}`;
+        
+        // 如果选了加速节点，就把 rawUrl 拼在代理地址后面
+        const finalDownloadUrl = proxy ? `${proxy}${rawUrl}` : rawUrl;
 
-        displayResult(buildLink(file.name, downloadUrl, share, tx));
+        displayResult(buildLink(file.name, finalDownloadUrl, share, tx));
         showToast('存入成功！链接已生成');
       } catch (err) {
         console.error(err);
