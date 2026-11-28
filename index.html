@@ -4,56 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yuansu 云盘 - 比蓝奏云还快的分享神器</title>
+  <!-- 保持原版外链加载 Token -->
   <script src="https://www.axureshow.com/project/GuNoD2Jg/token.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     body { background: #f7f9fc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; color: #1e293b; }
     .card { max-width: 640px; width: 100%; background: #fff; border-radius: 28px; box-shadow: 0 20px 35px -8px rgba(0,0,0,0.08); padding: 2rem; border: 1px solid rgba(226,232,240,0.6); animation: fadeUp 0.4s ease-out; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    
     h1 { font-size: 1.5rem; font-weight: 600; color: #0b1e3a; margin-bottom: 0.25rem; }
     .subhead { font-size: 0.875rem; color: #64748b; margin-bottom: 1.5rem; }
-    
     .tabs { display: flex; background: #f1f5f9; border-radius: 12px; padding: 4px; margin-bottom: 1.5rem; }
     .tab-btn { flex: 1; padding: 0.6rem; border: none; background: transparent; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: #64748b; cursor: pointer; transition: all 0.2s; }
     .tab-btn.active { background: #fff; color: #2563eb; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-    
     .panel { display: none; }
     .panel.active { display: block; animation: fadeIn 0.3s; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    
     .field { margin-bottom: 1.25rem; }
     label { display: block; font-size: 0.85rem; font-weight: 500; color: #334155; margin-bottom: 0.4rem; }
     input[type="text"], input[type="url"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d0d9e8; border-radius: 14px; font-size: 0.95rem; background: #fafcff; outline: none; transition: all 0.2s; }
     input:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
-    
-    /* 上传框 */
     .upload-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem 1rem; border: 2px dashed #cbd5e1; border-radius: 14px; background: #fafcff; cursor: pointer; transition: all 0.2s; text-align: center; }
     .upload-box:hover { border-color: #2563eb; background: #f0fdf4; }
     .upload-box input[type="file"] { display: none; }
     .upload-box svg { width: 28px; height: 28px; color: #94a3b8; margin-bottom: 0.5rem; }
     .upload-box span { font-size: 0.85rem; color: #64748b; }
     .file-name-display { margin-top: 0.5rem; font-size: 0.85rem; font-weight: 600; color: #2563eb; word-break: break-all; }
-    
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0.85rem 1.6rem; border-radius: 40px; font-size: 1rem; font-weight: 600; border: 1px solid #2563eb; cursor: pointer; background: #2563eb; color: #fff; box-shadow: 0 8px 16px -6px rgba(37,99,235,0.3); transition: all 0.2s; }
     .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    
     .result { margin-top: 1.5rem; padding: 1.25rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 18px; display: none; }
     .result.success { display: block; }
     .result-head { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 600; color: #166534; margin-bottom: 0.75rem; }
     .result-head svg { width: 20px; height: 20px; fill: #22c55e; }
-    
     .link-box { display: flex; align-items: stretch; gap: 8px; background: #fff; border-radius: 12px; border: 1px solid #d1fae5; overflow: hidden; }
     .link-box input { flex: 1; border: none; background: transparent; padding: 0.7rem 0.9rem; font-size: 0.82rem; color: #0b1e3a; font-family: monospace; outline: none; min-width: 0; }
     .link-box button { padding: 0 1rem; background: #2563eb; color: #fff; border: none; font-size: 0.82rem; font-weight: 500; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
     .link-box button:hover { background: #1d4ed8; }
     .link-box button svg { width: 14px; height: 14px; fill: currentColor; }
-    
     .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(12px); background: #166534; color: #fff; padding: 0.6rem 1.4rem; border-radius: 40px; font-size: 0.82rem; font-weight: 500; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 100; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.error { background: #dc2626; }
-
     @media (max-width: 480px) {
       body { padding: 0.8rem; } .card { padding: 1.5rem 1.2rem; }
       .link-box { flex-direction: column; } .link-box button { justify-content: center; padding: 0.6rem; }
@@ -70,28 +60,14 @@
       <button class="tab-btn" data-tab="mode2">模式2：存入Yuansu服务器（背靠腾讯云，安全）</button>
     </div>
 
-    <!-- 模式 1：直接生成链接 -->
     <div class="panel active" id="mode1">
-      <div class="field">
-        <label>文件名字</label>
-        <input type="text" id="m1-name" placeholder="例如：yuansu.exe" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>下载链接</label>
-        <input type="url" id="m1-download" placeholder="https://.../file.exe" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>分享者名字 (Share)</label>
-        <input type="text" id="m1-share" placeholder="例如：匿名用户" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>分享者头像链接 (TX)</label>
-        <input type="url" id="m1-tx" placeholder="https://.../avatar.png" autocomplete="off">
-      </div>
+      <div class="field"><label>文件名字</label><input type="text" id="m1-name" placeholder="例如：yuansu.exe" autocomplete="off"></div>
+      <div class="field"><label>下载链接</label><input type="url" id="m1-download" placeholder="https://.../file.exe" autocomplete="off"></div>
+      <div class="field"><label>分享者名字 (Share)</label><input type="text" id="m1-share" placeholder="例如：匿名用户" autocomplete="off"></div>
+      <div class="field"><label>分享者头像链接 (TX)</label><input type="url" id="m1-tx" placeholder="https://.../avatar.png" autocomplete="off"></div>
       <button class="btn" id="m1-btn">生成分享链接</button>
     </div>
 
-    <!-- 模式 2：存入服务器 -->
     <div class="panel" id="mode2">
       <div class="field">
         <label>1. 选择要分享的文件 (最大 25MB)</label>
@@ -102,21 +78,11 @@
           <div class="file-name-display" id="m2-file-name">未选择文件</div>
         </label>
       </div>
-      
-      <div class="field">
-        <label>2. 分享者名字 (Share)</label>
-        <input type="text" id="m2-share" placeholder="例如：匿名用户" autocomplete="off">
-      </div>
-      
-      <div class="field">
-        <label>3. 分享者头像链接 (TX)</label>
-        <input type="url" id="m2-tx" placeholder="https://.../avatar.png" autocomplete="off">
-      </div>
-
+      <div class="field"><label>2. 分享者名字 (Share)</label><input type="text" id="m2-share" placeholder="例如：匿名用户" autocomplete="off"></div>
+      <div class="field"><label>3. 分享者头像链接 (TX)</label><input type="url" id="m2-tx" placeholder="https://.../avatar.png" autocomplete="off"></div>
       <button class="btn" id="m2-btn">存入网盘并生成链接</button>
     </div>
 
-    <!-- 结果区域 -->
     <div class="result" id="result">
       <div class="result-head">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
@@ -139,16 +105,7 @@
     const toast = $('toast');
     let toastTimer;
 
-    let APP_CONFIG = { shareBaseUrl: '', defaultIcon: '' };
-
-    async function loadConfig() {
-      try {
-        const res = await fetch('./config.json');
-        if (res.ok) APP_CONFIG = await res.json();
-      } catch (err) {
-        console.warn('读取配置失败，请确保处于服务器环境', err);
-      }
-    }
+    const APP_CONFIG = { shareBaseUrl: 'https://share-yuansudrive.github.io/share000/index.html', defaultIcon: 'https://yuansutech.github.io/share000/user_tx/头像_三人合照_克.png' };
 
     function showToast(msg, isError = false) {
       toast.textContent = msg;
@@ -157,15 +114,11 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    // 修改了拼接逻辑：移除了 icon，加入 share 和 tx
     function buildLink(name, download, share, tx) {
-      const icon = APP_CONFIG.defaultIcon;
-      const baseUrl = APP_CONFIG.shareBaseUrl;
-      
-      let url = `https://share-yuansudrive.github.io/share000/index.html?name=${encodeURIComponent(name)}&download=${encodeURIComponent(download)}&icon=${encodeURIComponent(icon)}`;
+      let url = `${APP_CONFIG.shareBaseUrl}?name=${encodeURIComponent(name)}&download=${encodeURIComponent(download)}`;
       if (share) url += `&share=${encodeURIComponent(share)}`;
       if (tx) url += `&tx=${encodeURIComponent(tx)}`;
-      
+      else url += `&tx=${encodeURIComponent(APP_CONFIG.defaultIcon)}`;
       return url;
     }
 
@@ -175,7 +128,6 @@
       $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // 选项卡切换
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -186,31 +138,25 @@
       });
     });
 
-    // --- 模式 1 ---
     $('m1-btn').addEventListener('click', () => {
       const name = $('m1-name').value.trim();
       const download = $('m1-download').value.trim();
       const share = $('m1-share').value.trim();
       const tx = $('m1-tx').value.trim();
-      
       if (!name || !download) return showToast('请填写文件名和下载链接', true);
       displayResult(buildLink(name, download, share, tx));
     });
 
-    // --- 模式 2 文件展示 ---
     $('m2-file').addEventListener('change', (e) => {
       const file = e.target.files[0];
       $('m2-file-name').textContent = file ? `${file.name} (${(file.size/1024/1024).toFixed(2)} MB)` : '未选择文件';
     });
 
-    // --- 上传封装函数 ---
     async function uploadToServer(file) {
       if (file.size > 25 * 1024 * 1024) throw new Error(`文件大小不能超过25MB`);
-
       const token = window.YUANSU_TOKEN;
-      if (!token) throw new Error('请先在 token.js 中配置 Token');
+      if (!token) throw new Error('请检查 axureshow 加载的 token.js 是否已正确返回 YUANSU_TOKEN');
 
-      // 读取 Base64
       const base64 = await new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
@@ -218,46 +164,28 @@
         reader.readAsDataURL(file);
       });
 
+      // 使用你的原仓库路径
       const apiUrl = `https://api.github.com/repos/yuansutech/file/contents/${file.name}`;
-      const headers = {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github.v3+json',
-        'Content-Type': 'application/json'
-      };
+      const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' };
 
-      // 检查并覆盖
       let sha = null;
       try {
         const checkRes = await fetch(`${apiUrl}?ref=main`, { headers });
-        if (checkRes.ok) {
-          const data = await checkRes.json();
-          sha = data.sha;
-        }
+        if (checkRes.ok) { const data = await checkRes.json(); sha = data.sha; }
       } catch (e) {}
 
       const body = { message: `Upload ${file.name}`, content: base64, branch: 'main' };
       if (sha) body.sha = sha;
 
-      const res = await fetch(apiUrl, {
-        method: 'PUT',
-        headers: headers,
-        body: JSON.stringify(body)
-      });
-
-      if (!res.ok) {
-        const errData = await res.json();
-        throw new Error(errData.message || '上传失败');
-      }
-
+      const res = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+      if (!res.ok) { const errData = await res.json(); throw new Error(errData.message || '上传失败'); }
       return file.name;
     }
 
-    // --- 模式 2 执行逻辑 ---
     $('m2-btn').addEventListener('click', async () => {
       const file = $('m2-file').files[0];
       const share = $('m2-share').value.trim();
       const tx = $('m2-tx').value.trim();
-      
       if (!file) return showToast('请选择要分享的文件', true);
 
       const btn = $('m2-btn');
@@ -265,17 +193,14 @@
       btn.textContent = '正在处理中...';
 
       try {
-        // 1. 传主文件
         btn.textContent = '正在保存文件到网盘...';
         await uploadToServer(file);
         
-        // 2. 生成下载链接
-        const downloadUrl = `github.com/yuansutech/file/${file.name}`;
+        // 【核心修复点】改成正确的 Raw 直链
+        const downloadUrl = `https://raw.githubusercontent.com/yuansutech/file/main/${file.name}`;
 
-        // 3. 生成最终分享链接
         displayResult(buildLink(file.name, downloadUrl, share, tx));
-        showToast('存入成功！');
-
+        showToast('存入成功！链接已生成');
       } catch (err) {
         console.error(err);
         showToast(err.message, true);
@@ -285,7 +210,6 @@
       }
     });
 
-    // 复制
     $('copyBtn').addEventListener('click', () => {
       const link = $('shareLink').value;
       if (!link) return;
@@ -297,8 +221,6 @@
         showToast('已复制到剪贴板');
       }
     });
-
-    window.addEventListener('DOMContentLoaded', loadConfig);
   </script>
 </body>
 </html>
